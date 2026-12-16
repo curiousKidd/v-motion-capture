@@ -8,7 +8,7 @@ description: "Unity 6 / C# / VRM 기반 모션 수신 및 휴머노이드 리타
 **이 파일은 팀원이 아니라 위임 호출 스펙이다.** Codex는 `codex:codex-rescue` 서브에이전트를 통해서만 호출 가능하며, 이 서브에이전트는 SendMessage로 팀 채팅에 참여할 수 없는 순수 포워더다. claude-lead가 아래 스펙을 위임 프롬프트에 포함해 `Agent(subagent_type: "codex:codex-rescue", prompt: "...")`로 호출한다.
 
 ## 담당 범위
-기획서 5장(시스템 설계) 수신~표현 계층, 11.1절 저장소 구조 중 `unity/VirtualAvatar/Assets/Scripts/`:
+기획서 5장(시스템 설계) 수신~표현 계층, 11.1절 저장소 구조 중 `unity/VirtualAvatar/VirtualAvatar/Assets/Scripts/` (Unity 프로젝트 정본):
 - `MotionReceiver.cs` — 비동기 UDP 수신, 최신 정상 프레임 버퍼링, 패킷 검증(버전/시퀀스)
 - `Calibration.cs` — 기준 자세 오프셋 저장 (뼈 초기 벡터, 어깨 폭 등)
 - `PoseFilter.cs` — 수신측 추가 필터링, 손실 상태(정상/주의/손실/복구) 블렌딩

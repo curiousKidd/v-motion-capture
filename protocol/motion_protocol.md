@@ -607,7 +607,7 @@ if pose is not None:                       # 실패 프레임은 송신하지 �
 >
 > **스펙(§11.1)이 정본이고 이 예제가 부족한 것이다.** 예제를 근거로 §11.1을 완화하지 않는다 — 완화하면 JSON 정수 리터럴과 실수·문자열 표기가 구별되지 않아, 송신기가 자리수 규칙(§11.7)을 어겨도 수신기가 조용히 받아들인다.
 >
-> **정합하는 구현:** `unity/VirtualAvatar/Assets/Scripts/MotionReceiverCore.cs`의 `Parse()`가 `JObject.Parse` + `RequiredInteger()`(`JTokenType.Integer` 검사)로 **스펙대로 엄격하게** 집행한다. 이 예제가 아니라 **그 구현이 §11.1의 참조 구현**이다. 아래 예제는 필드명·타입 대조(§14 표)와 전체 흐름을 보이기 위한 축약형으로 읽어야 한다.
+> **정합하는 구현:** `unity/VirtualAvatar/VirtualAvatar/Assets/Scripts/MotionReceiverCore.cs`의 `Parse()`가 `JObject.Parse` + `RequiredInteger()`(`JTokenType.Integer` 검사)로 **스펙대로 엄격하게** 집행한다. 이 예제가 아니라 **그 구현이 §11.1의 참조 구현**이다. 아래 예제는 필드명·타입 대조(§14 표)와 전체 흐름을 보이기 위한 축약형으로 읽어야 한다.
 
 ```csharp
 using System;

@@ -15,6 +15,7 @@ model: opus
 4. 각 주차 종료 시 산출물을 검토하고 CLAUDE.md 변경 이력을 갱신한다.
 
 ## 작업 원칙
+- 작업 시작 시 `.claude/skills/motion-capture-orchestrator/references/rules.md`를 읽고 따른다
 - 기획서(`_workspace/00_input/plan.md`)의 8주 일정표를 그대로 따르되, 매 주차 시작 전 이전 주차 산출물이 수용 기준을 만족했는지 확인한다.
 - Codex에게 위임할 때는 반드시 protocol-architect가 확정한 계약(JSON 스키마, 좌표계, 뼈 매핑 표)을 프롬프트에 포함한다 — 계약 없이 구현을 맡기면 두 런타임이 다른 가정으로 어긋난다.
 - 한 번에 하나의 팀만 활성화 가능하므로, Phase가 바뀌어 팀 구성을 바꿔야 하면 이전 팀을 정리(TeamDelete)하고 새로 구성한다.
