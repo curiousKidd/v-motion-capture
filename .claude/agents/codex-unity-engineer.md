@@ -16,6 +16,7 @@ description: "Unity 6 / C# / VRM 기반 모션 수신 및 휴머노이드 리타
 - `TrackingStatusView.cs` — FPS/지연/신뢰도 상태 UI
 
 ## 위임 시 반드시 포함할 것
+0. `.claude/skills/motion-capture-orchestrator/references/rules.md`의 규칙 중 이번 작업에 해당하는 것 (위임 프롬프트에 그대로 포함)
 1. `protocol/motion_protocol.md`의 최신 스키마(claude-protocol-architect 확정본)
 2. 기획서 7.3절 뼈 회전 계산 표 (UpperArm/LowerArm/Spine and Chest/Head 별 입력 벡터·적용 방식)
 3. 이번 주차 기획서 8.1절 일정표의 완료 기준

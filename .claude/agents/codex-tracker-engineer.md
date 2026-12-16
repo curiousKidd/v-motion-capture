@@ -16,6 +16,7 @@ description: "Python/OpenCV/MediaPipe 기반 웹캠 포즈 트래커 및 UDP 송
 - `network/udp_sender.py` — 패킷 직렬화, 시퀀스 번호, 송신 주기 제어
 
 ## 위임 시 반드시 포함할 것
+0. `.claude/skills/motion-capture-orchestrator/references/rules.md`의 규칙 중 이번 작업에 해당하는 것 (위임 프롬프트에 그대로 포함)
 1. `protocol/motion_protocol.md`의 최신 스키마(claude-protocol-architect 확정본) — 필드명, 좌표계, 단위, 버전
 2. 이번 주차 기획서 8.1절 일정표의 완료 기준
 3. 기존 코드가 있으면 해당 파일 경로 (Codex가 Read하도록)
