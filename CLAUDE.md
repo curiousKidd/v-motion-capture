@@ -4,7 +4,7 @@
 
 **트리거:** 이 프로젝트 관련 작업(주차 진행, 트래커/Unity 구현, 프로토콜 확정, 수용시험, 버그 수정 위임, 재작업) 요청 시 `motion-capture-orchestrator` 스킬을 사용하라. 단순 질문은 직접 응답 가능.
 
-**팀 구성:** claude-lead(조율), claude-protocol-architect(프로토콜/좌표계), claude-integration-qa(경계면 검증) 3명은 에이전트 팀. codex-tracker-engineer(Python 구현), codex-unity-engineer(Unity/C# 구현) 2명은 `codex:codex-rescue` 서브에이전트를 통한 위임 호출 대상 — SendMessage 불가, claude-lead가 직접 Agent 도구로 호출.
+**팀 구성:** 에이전트 팀 3명 + Codex 위임 2명 (역할·호출 방식은 오케스트레이터 스킬과 `.claude/agents/` 참조).
 
 **규칙·미결:** 반복 실수 방지 규칙은 `.claude/skills/motion-capture-orchestrator/references/rules.md`, 이월·미검증 항목은 `_workspace/open_items.md`. 에이전트는 작업 시작 시 `rules.md`를 읽는다.
 

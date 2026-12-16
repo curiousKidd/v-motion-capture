@@ -28,7 +28,7 @@ Python 트래커와 Unity 클라이언트를 하나의 프로토콜로 묶어 8�
 
 ### Phase 0: 컨텍스트 확인
 
-0. **팀 모드 사전 점검** — `TeamCreate` 도구와 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`(셸 또는 settings `env`)을 확인한다. 없으면 조용히 진행하지 말고 사용자에게 (a) 플래그를 켜고 재시작 (b) 서브 에이전트 모드로 전환 중 고르게 한다. 팀 모드를 쓸 수 없으면 이 점검 결과가 "팀 우선" 원칙보다 우선한다.
+0. **팀 모드 사전 점검** — `TeamCreate` 도구와 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`(셸 또는 settings `env`)을 확인한다. 없으면 조용히 진행하지 말고 사용자에게 (a) 플래그를 켜고 재시작 (b) 서브 에이전트 모드로 전환 중 고르게 한다. 팀 모드를 쓸 수 없으면 이 점검 결과가 "팀 우선" 원칙보다 우선하며, 이때 Phase 2(TeamCreate)와 SendMessage 단계는 다음으로 대체한다: lead가 architect·QA를 `Agent`로 순차 호출하고(각 호출에 `model: "opus"` 명시), 결과는 `_workspace/` 파일로 주고받는다.
 0-1. `references/rules.md`(반복 실수 방지 규칙)와 `_workspace/open_items.md`(이월·미검증 항목)를 읽고 이번 작업에 적용한다.
 1. `_workspace/`에 이전 산출물이 있는지 확인.
    - 미존재 → 초기 실행, Phase 1로.
@@ -66,7 +66,7 @@ Codex 담당 2명은 팀원으로 스폰하지 않는다 — claude-lead가 필�
 1. **스펙 확정** (필요 시) — claude-protocol-architect가 이번 주차에 새로 필요한 스펙(예: 3주차 UDP 명세 v1, 5주차 척추/고개 회전 규칙)을 `protocol/motion_protocol.md`에 반영하고 SendMessage로 claude-lead에게 알림.
 2. **Codex 위임 구현** — claude-lead가 이번 주차 범위에 해당하는 작업을 `codex-tracker-engineer.md` 또는 `codex-unity-engineer.md`의 스펙을 담아 `Agent(subagent_type: "codex:codex-rescue", prompt: "<스펙+작업지시>")`로 위임. 두 런타임이 모두 필요한 주차는 병렬로 두 번 호출.
 3. **경계면 검증** — Codex 산출물이 도착하면 claude-lead가 즉시 claude-integration-qa에게 SendMessage로 검증 요청. QA는 실제로 두 프로세스를 함께 실행해 패킷을 주고받으며 기획서 9.1/9.2절 기준으로 검증.
-3-1. **완료 증거 관문** — Codex 위임 결과는 실행한 검증 출력(테스트 로그, 패킷 캡처 등)의 경로를 포함해야 한다. 증거 없는 "완료"는 완료로 기록하지 않고 재위임한다. QA는 보고된 수치를 받아쓰지 않고 명령을 직접 재실행한다. 버그는 재현 테스트를 먼저 추가하고 고친 뒤 전체 테스트를 다시 돌린다.
+3-1. **완료 증거 관문** — Codex는 스스로 검증하지 않으므로, 증거(테스트 로그·패킷 캡처 등)는 lead 또는 QA가 산출물에 검증 명령을 실행해 `_workspace/`에 저장하고 그 경로를 완료 기록에 첨부한다. 증거 없는 "완료"는 완료로 기록하지 않는다. QA는 보고된 수치를 받아쓰지 않고 명령을 직접 재실행한다. 버그는 재현 테스트를 먼저 추가하고 고친 뒤 전체 테스트를 다시 돌린다.
 4. **재작업 또는 진행** — QA가 불일치를 발견하면 원인(구현 버그 vs 스펙 모호성)을 분류해 lead 또는 architect에게 보고. 구현 버그는 lead가 Codex에 재위임(1회), 스펙 문제는 architect가 개정.
 5. **사람 관문** — 웹캠·Unity 화면처럼 사용자 환경에서만 확인되는 검증은 사용자에게 확인 방법(실행 명령, 볼 시나리오)과 AI가 확인한 증거 경로를 함께 제시해 요청한다. 판정 전에는 FAIL이 아니라 "미검증"으로 기록하고 `_workspace/open_items.md`에 올린다.
 6. **주차 종료** — lead가 `_workspace/{week}_lead_summary.md`에 완료 기준 충족 여부를 기록하고 CLAUDE.md 변경 이력에 **한 줄만** 추가한다(상세는 `_workspace/change-history.md`와 주차 요약에).

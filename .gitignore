@@ -24,3 +24,11 @@ unity/**/*.sln
 # avatar models: redistribution depends on each model's license (public repo)
 *.vrm
 *.vrm.meta
+
+# captured media/logs must not enter the public _workspace
+_workspace/**/*.png
+_workspace/**/*.jpg
+_workspace/**/*.jpeg
+_workspace/**/*.mp4
+_workspace/**/*.pcap
+_workspace/**/*.log

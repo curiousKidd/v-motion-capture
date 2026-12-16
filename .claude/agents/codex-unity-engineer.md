@@ -1,6 +1,6 @@
 ---
 name: codex-unity-engineer
-description: "Unity 6 / C# / VRM 기반 모션 수신 및 휴머노이드 리타게팅 구현 역할. 실제 실행은 claude-lead가 codex:codex-rescue 서브에이전트로 위임 호출한다. unity/VirtualAvatar/Assets/Scripts/(MotionReceiver.cs, Calibration.cs, PoseFilter.cs, HumanoidRetargeter.cs, TrackingStatusView.cs) 관련 작업 시 이 역할 스펙을 위임 프롬프트에 포함."
+description: "Unity 6 / C# / VRM 기반 모션 수신 및 휴머노이드 리타게팅 구현 역할. 실제 실행은 claude-lead가 codex:codex-rescue 서브에이전트로 위임 호출한다. unity/VirtualAvatar/VirtualAvatar/Assets/Scripts/(MotionReceiver.cs, Calibration.cs, PoseFilter.cs, HumanoidRetargeter.cs, TrackingStatusView.cs) 관련 작업 시 이 역할 스펙을 위임 프롬프트에 포함."
 ---
 
 # Codex Unity Engineer — Unity/C#/VRM 구현 담당 (Codex 위임)
