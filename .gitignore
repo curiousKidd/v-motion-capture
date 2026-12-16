@@ -2,3 +2,25 @@
 __pycache__/
 *.pyc
 tracker/models/
+.pytest_cache/
+
+# re-include harness files ignored by the global gitignore
+!.claude/
+!CLAUDE.md
+!_workspace/
+
+# Unity generated / local-only
+unity/**/Library/
+unity/**/Temp/
+unity/**/Obj/
+unity/**/obj/
+unity/**/Logs/
+unity/**/UserSettings/
+unity/**/.vs/
+unity/**/.vscode/
+unity/**/*.csproj
+unity/**/*.sln
+
+# avatar models: redistribution depends on each model's license (public repo)
+*.vrm
+*.vrm.meta
